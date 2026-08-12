@@ -238,7 +238,7 @@ C:\ProgramData
 
 c:\Ports\Abagnale-0-9680> mkdir "%PROGRAMFILES%\Abagnale"
 c:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
-c:\Ports\Abagnale-0-9680> copy build\release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
-c:\Ports\Abagnale-0-9680> copy build\release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
+c:\Ports\Abagnale-0-9680> copy build\Release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
+c:\Ports\Abagnale-0-9680> copy build\Release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
 c:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
 ```
