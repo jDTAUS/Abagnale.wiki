@@ -229,4 +229,16 @@ user@host:/usr/ports/localhost/abagnale$ make install FETCH_PACKAGES=
 
 #### Windows
 
-TBD
+```bat
+c:\Ports\Abagnale-0-9680>echo %PROGRAMFILES%
+C:\Program Files
+
+c:\Ports\Abagnale-0-9680>echo %ALLUSERSPROFILE%
+C:\ProgramData
+
+c:\Ports\Abagnale-0-9680> mkdir "%PROGRAMFILES%\Abagnale"
+c:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
+c:\Ports\Abagnale-0-9680> copy build\release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
+c:\Ports\Abagnale-0-9680> copy build\release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
+c:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
+```
