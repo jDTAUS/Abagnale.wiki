@@ -96,5 +96,137 @@ abagnalectl.exe
 
 ### Installing
 
+#### Debian
+
 TBD
 
+#### OpenBSD
+
+```console
+user@host:/usr/ports/localhost/abagnale$ cat Makefile
+COMMENT =       algorithmic trading system
+
+V=      0.9680
+PKGNAME =       abagnale-${V}
+CATEGORIES      = localhost
+DIST_TUPLE      +=      github jDTAUS Abagnale v0/9680 .
+WRKDIST =       ${WRKDIR}/Abagnale-0-9680
+HOMEPAGE        =       https://github.com/jDTAUS/Abagnale
+MAINTAINER      =       Christian Schulte <cs@schulte.it>
+PERMIT_PACKAGE =        Yes
+
+# "make port-lib-depends-check" can help
+WANTLIB =       c m stdthreads ecpg pgtypes
+
+LIB_DEPENDS     =       databases/postgresql devel/libstdthreads
+
+#MAKE_FLAGS =           ???
+#MAKE_ENV =             ???
+#FAKE_FLAGS =           ???
+#TEST_FLAGS =           ???
+
+do-install:
+        ${INSTALL_PROGRAM} ${WRKSRC}/abagnale ${PREFIX}/bin
+        ${INSTALL_PROGRAM} ${WRKSRC}/abagnalectl ${PREFIX}/bin
+        ${INSTALL_DATA_DIR} ${PREFIX}/share/examples/abagnale
+        ${INSTALL_DATA} ${WRKSRC}/abagnale.conf ${PREFIX}/share/examples/abagnale
+
+.include <bsd.port.mk>
+
+user@host:/usr/ports/localhost/abagnale$ cat pkg/DESCR
+$ cat DESCR
+A high-performance algorithmic trading system built in ISO C for
+traders and engineering teams that value deterministic execution,
+transparency, and operational control.
+
+user@host:/usr/ports/localhost/abagnale$ cat pkg/PLIST
+@bin bin/abagnale
+@bin bin/abagnalectl
+@newgroup _abagnale:906
+@newuser _abagnale:906:_abagnale::Abagnale Manager:/var/abagnale:/bin/sh
+@rcscript ${RCDIR}/abagnale
+@mode 0750
+@owner _abagnale
+@group _abagnale
+var/abagnale/
+@sample /var/abagnale/
+share/examples/abagnale/
+@sample ${SYSCONFDIR}/abagnale/
+share/examples/abagnale/abagnale.conf
+@sample ${SYSCONFDIR}/abagnale/abagnale.conf
+
+user@host:/usr/ports/localhost/abagnale$ cat pkg/abagnale.login
+abagnale:\
+        :tc=daemon:
+
+user@host:/usr/ports/localhost/abagnale$ cat pkg/abagnale.rc
+#!/bin/ksh
+
+daemon="${TRUEPREFIX}/bin/abagnale"
+daemon_user="_abagnale"
+daemon_flags="-v -p /var/abagnale/plots"
+daemon_timeout=300
+daemon_logger=daemon.info
+
+. /etc/rc.d/rc.subr
+
+rc_bg=YES
+rc_reload=NO
+
+rc_configtest() {
+        # use rc_exec here since daemon_flags may contain arguments with spaces
+        rc_exec "${daemon} -n ${daemon_flags}"
+}
+
+rc_cmd $1
+
+user@host:/usr/ports/localhost/abagnale$ cat patches/patch-Makefile
+Index: Makefile
+--- Makefile.orig
++++ Makefile
+@@ -102,6 +102,7 @@ WARNINGS+=-Wformat-truncation
+ WARNINGS+=-Wuninitialized
+ WARNINGS+=-Wshadow
+ #WARNINGS+=-Wcast-qual
++WARNINGS+=-Wno-keyword-macro
+
+ CFLAGS=$(INCLUDES) $(DEBUG) $(PROFILE) $(LTO) $(CONFIG) $(WARNINGS)
+ CFLAGS+=-DMULTI_THREADED
+@@ -149,7 +150,7 @@ LDFLAGS+=-lecpg
+ LDFLAGS+=-lpgtypes
+
+ LDFLAGS+=-lm
+-#LDFLAGS+=-lstdthreads
++LDFLAGS+=-lstdthreads
+ #LDFLAGS+=-lpthread
+
+ YACCFLAGS=
+
+user@host:/usr/ports/localhost/abagnale$ cat patches/patch-main_c
+Index: main.c
+--- main.c.orig
++++ main.c
+@@ -99,8 +99,6 @@ struct Array *restrict exchanges;
+ struct Array *restrict algorithms;
+ struct Array *restrict volatility_windows;
+
+-extern bool proc_prefix_systemd;
+-
+ int abagnale(int argc, char *argv[]);
+ int abagnalectl(int argc, char *argv[]);
+
+@@ -305,7 +303,6 @@ int main(int argc, char *argv[]) {
+
+   if (!configtest) {
+     if (String_equals(progname, prog_abagnale)) {
+-      proc_prefix_systemd = true;
+       r = abagnale(argc - options.optind, argv);
+     } else if (String_equals(progname, prog_abagnalectl)) {
+       r = abagnalectl(argc - options.optind, argv);
+
+user@host:/usr/ports/localhost/abagnale$ make install
+```
+
+#### Windows
+
+TBD
