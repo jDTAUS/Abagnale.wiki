@@ -134,7 +134,6 @@ do-install:
 .include <bsd.port.mk>
 
 user@host:/usr/ports/localhost/abagnale$ cat pkg/DESCR
-$ cat DESCR
 A high-performance algorithmic trading system built in ISO C for
 traders and engineering teams that value deterministic execution,
 transparency, and operational control.
