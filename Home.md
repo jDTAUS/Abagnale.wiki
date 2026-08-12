@@ -230,6 +230,9 @@ user@host:/usr/ports/localhost/abagnale$ make install FETCH_PACKAGES=
 #### Windows
 
 ```bat
+Microsoft Windows [Version 10.0.19045.7663]
+(c) Microsoft Corporation. Alle Rechte vorbehalten.
+
 c:\Ports\Abagnale-0-9680>echo %PROGRAMFILES%
 C:\Program Files
 
