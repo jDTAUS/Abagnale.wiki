@@ -45,7 +45,7 @@ C:\Windows\System32>choco install pkgconfiglite postgresql winflexbison
 
 ### Building
 
-#### Debian Trixie
+#### Debian
 
 ```console
 user@host:~/Ports/Abagnale-0-9680$ make
