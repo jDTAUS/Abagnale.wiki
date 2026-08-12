@@ -224,6 +224,7 @@ Index: main.c
      } else if (String_equals(progname, prog_abagnalectl)) {
        r = abagnalectl(argc - options.optind, argv);
 
+user@host:/usr/ports/localhost/abagnale$ make makesum
 user@host:/usr/ports/localhost/abagnale$ make install
 ```
 
