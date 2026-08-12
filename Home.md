@@ -224,7 +224,7 @@ Index: main.c
        r = abagnalectl(argc - options.optind, argv);
 
 user@host:/usr/ports/localhost/abagnale$ make makesum
-user@host:/usr/ports/localhost/abagnale$ make install
+user@host:/usr/ports/localhost/abagnale$ make install FETCH_PACKAGES=
 ```
 
 #### Windows
