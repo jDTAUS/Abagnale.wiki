@@ -244,4 +244,8 @@ c:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
 c:\Ports\Abagnale-0-9680> copy build\Release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
 c:\Ports\Abagnale-0-9680> copy build\Release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
 c:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
+c:\Ports\Abagnale-0-9680> psql -U postgresql
+CREATE ROLE abagnale;
+
+c:\Ports\Abagnale-0-9680>psql -U postgresql -f database-postgresql.sql
 ```
