@@ -106,11 +106,12 @@ TBD
 user@host:/usr/ports/localhost/abagnale$ cat Makefile
 COMMENT =       algorithmic trading system
 
-V=      0.9680
+V       =       0.9687
+REVISION        =       1
 PKGNAME =       abagnale-${V}
 CATEGORIES      = localhost
-DIST_TUPLE      +=      github jDTAUS Abagnale v0/9680 .
-WRKDIST =       ${WRKDIR}/Abagnale-0-9680
+DIST_TUPLE      +=      github jDTAUS Abagnale v0/9687 .
+WRKDIST =       ${WRKDIR}/Abagnale-0-9687
 HOMEPAGE        =       https://github.com/jDTAUS/Abagnale
 MAINTAINER      =       Christian Schulte <cs@schulte.it>
 PERMIT_PACKAGE =        Yes
@@ -124,6 +125,12 @@ LIB_DEPENDS     =       databases/postgresql devel/libstdthreads
 #MAKE_ENV =             ???
 #FAKE_FLAGS =           ???
 #TEST_FLAGS =           ???
+
+BUILD_DATE      !=      date -u +%Y-%m-%dT%H:%M:%SZ
+SUBST_VARS      =       OSREV BUILD_DATE
+
+pre-configure:
+        ${SUBST_CMD} ${WRKSRC}/version.h
 
 do-install:
         ${INSTALL_PROGRAM} ${WRKSRC}/abagnale ${PREFIX}/bin
@@ -165,11 +172,9 @@ daemon="${TRUEPREFIX}/bin/abagnale"
 daemon_user="_abagnale"
 daemon_flags="-v -p /var/abagnale/plots"
 daemon_timeout=300
-daemon_logger=daemon.info
 
 . /etc/rc.d/rc.subr
 
-rc_bg=YES
 rc_reload=NO
 
 rc_configtest() {
@@ -183,6 +188,15 @@ user@host:/usr/ports/localhost/abagnale$ cat patches/patch-Makefile
 Index: Makefile
 --- Makefile.orig
 +++ Makefile
+@@ -87,7 +87,7 @@ PROFILE=
+ LTO=
+ LTO+=-flto=auto
+
+-STANDARD=-std=c2x
++STANDARD=-std=c23
+
+ WARNINGS=-Wall
+ WARNINGS+=-Werror
 @@ -102,6 +102,7 @@ WARNINGS+=-Wformat-truncation
  WARNINGS+=-Wuninitialized
  WARNINGS+=-Wshadow
@@ -191,7 +205,16 @@ Index: Makefile
 
  CFLAGS=$(INCLUDES) $(DEBUG) $(PROFILE) $(LTO) $(CONFIG) $(WARNINGS)
  CFLAGS+=-DMULTI_THREADED
-@@ -149,7 +150,7 @@ LDFLAGS+=-lecpg
+@@ -136,6 +137,8 @@ CFLAGS+=-DWCHAR_T_UTF32
+ #CFLAGS+=-DWCHAR_T_UTF8
+ CFLAGS+=-pedantic
+ CFLAGS+=-O3
++#CFLAGS+=-march=native
++#CFLAGS+=-mtune=native
+
+ LDFLAGS=$(DEBUG) $(PROFILE) $(LTO)
+ LDFLAGS+=-L/usr/local/lib
+@@ -149,7 +152,7 @@ LDFLAGS+=-lecpg
  LDFLAGS+=-lpgtypes
 
  LDFLAGS+=-lm
@@ -205,7 +228,15 @@ user@host:/usr/ports/localhost/abagnale$ cat patches/patch-main_c
 Index: main.c
 --- main.c.orig
 +++ main.c
-@@ -99,8 +99,6 @@ struct Array *restrict exchanges;
+@@ -36,6 +36,7 @@
+ #include <signal.h>
+ #include <stdlib.h>
+ #include <string.h>
++#include <syslog.h>
+
+ #define OPTPARSE_IMPLEMENTATION
+ #include "optparse.h"
+@@ -99,8 +100,6 @@ struct Array *restrict exchanges;
  struct Array *restrict algorithms;
  struct Array *restrict volatility_windows;
 
@@ -214,14 +245,95 @@ Index: main.c
  int abagnale(int argc, char *argv[]);
  int abagnalectl(int argc, char *argv[]);
 
-@@ -305,7 +303,6 @@ int main(int argc, char *argv[]) {
+@@ -163,6 +162,8 @@ int main(int argc, char *argv[]) {
+   } else
+     progname = String_cnew(".");
+
++  openlog(String_chars(progname), LOG_PID, LOG_INFO);
++
+   prog_abagnale = String_cnew(ABAGNALE);
+   prog_abagnalectl = String_cnew(ABAGNALECTL);
+   zero = Numeric_from_int(0);
+@@ -305,7 +306,8 @@ int main(int argc, char *argv[]) {
 
    if (!configtest) {
      if (String_equals(progname, prog_abagnale)) {
 -      proc_prefix_systemd = true;
++      if (daemon(0, 0) == -1)
++        fatal("%s", strerror(errno));
        r = abagnale(argc - options.optind, argv);
      } else if (String_equals(progname, prog_abagnalectl)) {
        r = abagnalectl(argc - options.optind, argv);
+@@ -354,5 +356,6 @@ int main(int argc, char *argv[]) {
+   time_destroy();
+   string_destroy();
+   proc_destroy();
++  closelog();
+   return r;
+ }
+
+user@host:/usr/ports/localhost/abagnale$ cat patches/patch-proc_c
+Index: proc.c
+--- proc.c.orig
++++ proc.c
+@@ -28,6 +28,7 @@ mtx_t stderr_mtx;
+ #endif
+
+ #include "proc.h"
++#include "string.h"
+
+ #include <errno.h>
+ #include <limits.h>
+@@ -35,20 +36,16 @@ mtx_t stderr_mtx;
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <string.h>
++#include <syslog.h>
+
+-bool proc_prefix_systemd = false;
+-
+ inline void wout(const char *restrict fmt, ...) {
+   va_list ap;
+ #ifdef MULTI_THREADED
+   mutex_lock(&stdout_mtx);
+ #endif
+-  if (proc_prefix_systemd)
+-    (void)fprintf(stdout, "<6>");
+   va_start(ap, fmt);
+-  (void)vfprintf(stdout, fmt, ap);
++  vsyslog(LOG_DAEMON | LOG_INFO, fmt, ap);
+   va_end(ap);
+-  (void)fflush(stdout);
+ #ifdef MULTI_THREADED
+   mutex_unlock(&stdout_mtx);
+ #endif
+@@ -59,12 +56,9 @@ inline void werr(const char *restrict fmt, ...) {
+ #ifdef MULTI_THREADED
+   mutex_lock(&stderr_mtx);
+ #endif
+-  if (proc_prefix_systemd)
+-    (void)fprintf(stderr, "<3>");
+   va_start(ap, fmt);
+-  (void)vfprintf(stderr, fmt, ap);
++  vsyslog(LOG_DAEMON | LOG_ERR, fmt, ap);
+   va_end(ap);
+-  (void)fflush(stderr);
+ #ifdef MULTI_THREADED
+   mutex_unlock(&stderr_mtx);
+ #endif
+
+user@host:/usr/ports/localhost/abagnale$ cat patches/patch-version_h
+Index: version.h
+--- version.h.orig
++++ version.h
+@@ -17,6 +17,6 @@
+ #ifndef VERSION_H
+ #define VERSION_H
+
+-#define ABAG_REVISION "$Abagnale: v0/9687 2026-08-16 15:38:59Z $"
++#define ABAG_REVISION "Abagnale: v0/9687 2026-08-16 15:38:59Z; OpenBSD ${OSREV}/${ARCH} ${FULLPKGNAME} ${BUILD_DATE};"
+
+ #endif
 
 user@host:/usr/ports/localhost/abagnale$ make makesum
 user@host:/usr/ports/localhost/abagnale$ make install FETCH_PACKAGES=
