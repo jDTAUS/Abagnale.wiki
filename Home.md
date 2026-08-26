@@ -98,7 +98,9 @@ abagnalectl.exe
 
 #### Debian
 
-TBD
+The following repository contains the sources of the Debian port:
+
+https://github.com/ChristianSchulte/abagnale-port-debian
 
 #### OpenBSD
 
