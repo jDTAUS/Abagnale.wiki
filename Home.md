@@ -86,9 +86,9 @@ abagnalectl: ELF 64-bit LSB shared object, x86-64, version 1
 [vcvarsall.bat] Environment initialized for: 'x64'
 
 
-c:\Ports\Abagnale-0-9680>cmake -B build -DPostgreSQL_LIBRARY="C:\Program Files\PostgreSQL\18\lib\libpq.lib" -DPostgreSQL_INCLUDE_DIR="C:\Program Files\PostgreSQL\18\include"
-c:\Ports\Abagnale-0-9680>cmake --build build --config Release
-c:\Ports\Abagnale-0-9680>dir /B build\Release
+C:\Ports\Abagnale-0-9680>cmake -B build -DPostgreSQL_LIBRARY="C:\Program Files\PostgreSQL\18\lib\libpq.lib" -DPostgreSQL_INCLUDE_DIR="C:\Program Files\PostgreSQL\18\include"
+C:\Ports\Abagnale-0-9680>cmake --build build --config Release
+C:\Ports\Abagnale-0-9680>dir /B build\Release
 abagnale.exe
 abagnalectl.exe
 
@@ -114,20 +114,20 @@ https://github.com/ChristianSchulte/abagnale-port-openbsd
 Microsoft Windows [Version 10.0.19045.7663]
 (c) Microsoft Corporation. Alle Rechte vorbehalten.
 
-c:\Ports\Abagnale-0-9680>echo %PROGRAMFILES%
+C:\Ports\Abagnale-0-9680>echo %PROGRAMFILES%
 C:\Program Files
 
-c:\Ports\Abagnale-0-9680>echo %ALLUSERSPROFILE%
+C:\Ports\Abagnale-0-9680>echo %ALLUSERSPROFILE%
 C:\ProgramData
 
-c:\Ports\Abagnale-0-9680> mkdir "%PROGRAMFILES%\Abagnale"
-c:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
-c:\Ports\Abagnale-0-9680> copy build\Release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
-c:\Ports\Abagnale-0-9680> copy build\Release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
-c:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
-c:\Ports\Abagnale-0-9680> psql -U postgresql
+C:\Ports\Abagnale-0-9680> mkdir "%PROGRAMFILES%\Abagnale"
+C:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
+C:\Ports\Abagnale-0-9680> copy build\Release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
+C:\Ports\Abagnale-0-9680> copy build\Release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
+C:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
+C:\Ports\Abagnale-0-9680> psql -U postgresql
 CREATE ROLE abagnale;
 
-c:\Ports\Abagnale-0-9680> psql -U postgresql -f database-postgresql.sql
-c:\Ports\Abagnale-0-9680> nssm install Abagnale
+C:\Ports\Abagnale-0-9680> psql -U postgresql -f database-postgresql.sql
+C:\Ports\Abagnale-0-9680> nssm install Abagnale
 ```
