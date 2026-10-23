@@ -40,7 +40,7 @@ user@host:~$ doas pkg_add libstdthreads postgresql-client
 **********************************************************************
 [vcvarsall.bat] Environment initialized for: 'x64'
 
-C:\Windows\System32>choco install pkgconfiglite postgresql winflexbison
+C:\Windows\System32>choco install nssm pkgconfiglite postgresql winflexbison
 ```
 
 ### Building
@@ -128,5 +128,6 @@ c:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
 c:\Ports\Abagnale-0-9680> psql -U postgresql
 CREATE ROLE abagnale;
 
-c:\Ports\Abagnale-0-9680>psql -U postgresql -f database-postgresql.sql
+c:\Ports\Abagnale-0-9680> psql -U postgresql -f database-postgresql.sql
+c:\Ports\Abagnale-0-9680> nssm install Abagnale
 ```
