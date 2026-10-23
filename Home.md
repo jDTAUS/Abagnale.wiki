@@ -9,7 +9,7 @@ It is our hope that packagers take interest and help adapt Abagnale
 to more distributions. The following description is provided as a
 starting point.
 
-### Prerequists
+### Prerequisites
 
 * ISO-C23 compatible C compiler
 * yacc compatible parser generator
@@ -122,6 +122,7 @@ C:\ProgramData
 
 C:\Ports\Abagnale-0-9680> mkdir "%PROGRAMFILES%\Abagnale"
 C:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale"
+C:\Ports\Abagnale-0-9680> mkdir "%ALLUSERSPROFILE%\Abagnale\Logs"
 C:\Ports\Abagnale-0-9680> copy build\Release\abagnale.exe "%PROGRAMFILES%\Abagnale\"
 C:\Ports\Abagnale-0-9680> copy build\Release\abagnalectl.exe "%PROGRAMFILES%\Abagnale\"
 C:\Ports\Abagnale-0-9680> copy abagnale.conf "%ALLUSERSPROFILE%\Abagnale\"
