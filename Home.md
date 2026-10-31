@@ -134,3 +134,57 @@ C:\Ports\Abagnale-0-9680> psql -U postgresql -f database-postgresql.sql
 C:\Ports\Abagnale-0-9680> build\Release\abagnale.exe -v -p "%ALLUSERSPROFILE%\Abagnale\Plots"
 C:\Ports\Abagnale-0-9680> nssm install Abagnale
 ```
+
+##### Example
+
+```bat
+C:\Users\schulte>type \\ape.vpn.schulte.it\etc\abagnale\owl.schulte.it.conf
+database target tcp:postgresql://ape.vpn.schulte.it/ABAGNALE user abagnale
+dns-v4 udp://10.66.66.1:53
+#dns-v6 udp://::1:53
+dns-timeout 30s
+exchange coinbase cdp-api-key //ape.vpn.schulte.it/etc/abagnale/cdp_api_key.json
+exchange bitvavo api-key 9b1...
+exchange bitvavo api-secret 313d...
+
+eur_return="0.0005 EUR"
+btc_return="0.0005 BTC"
+eth_return="0.0001 ETH"
+usd_return="0.25 USD"
+usdc_return="0.25 USDC"
+usdt_return="0.25 USDT"
+inr_return="0.25 INR"
+gbp_return="0.25 GBP"
+cad_return="0.25 CAD"
+brl_return="0.25 BRL"
+sgd_return="0.25 SGD"
+aud_return="0.25 AUD"
+
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-72h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-108h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-144h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-180h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-324h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-648h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-1296h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-2592h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-aud.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-brl.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-btc.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-cad.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-eth.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-eur.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-gbp.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-inr.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-sgd.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-usdc.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-usdt.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-coinbase-all-usd.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-36h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-72h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-324h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-648h.conf
+#include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-1296h.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-all-eur.conf
+include //ape.vpn.schulte.it/etc/abagnale/abagnale-bitvavo-all-usdc.conf
+```
