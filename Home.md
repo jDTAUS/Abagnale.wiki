@@ -157,6 +157,7 @@ C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale DisplayName Abagn
 C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale ObjectName LocalSystem
 C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale Start SERVICE_DEMAND_START
 C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale Type SERVICE_WIN32_OWN_PROCESS
+C:\Ports\Abagnale-0-9680> nssm edit Abagnale
 ```
 
 ```bat
