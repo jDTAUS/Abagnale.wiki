@@ -170,8 +170,8 @@ dns-v4 udp://10.66.66.1:53
 #dns-v6 udp://::1:53
 dns-timeout 30s
 exchange coinbase cdp-api-key //ape.vpn.schulte.it/etc/abagnale/cdp_api_key.json
-exchange bitvavo api-key 9b124e5652d28e2ef1c08c80b4789a17bc8712ecb9b206fbf541947e4ca06809
-exchange bitvavo api-secret 313deedf8ac4d62f79a0fbea4284e62ed91647f845d6457150894c881bda051bd48f566b427f14f89fc154ad8a234b9234b6a3daa468763c251d784990c2b747
+exchange bitvavo api-key 9b1...
+exchange bitvavo api-secret 313...
 
 eur_return="0.0005 EUR"
 btc_return="0.0005 BTC"
