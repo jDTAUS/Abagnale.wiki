@@ -133,19 +133,44 @@ CREATE ROLE abagnale;
 C:\Ports\Abagnale-0-9680> psql -U postgresql -f database-postgresql.sql
 C:\Ports\Abagnale-0-9680> build\Release\abagnale.exe -v -p "%ALLUSERSPROFILE%\Abagnale\Plots"
 C:\Ports\Abagnale-0-9680> nssm install Abagnale
+C:\Ports\Abagnale-0-9680> nssm dump Abagnale
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe install Abagnale "C:\Program Files\Abagnale\abagnale.exe"
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppParameters "-f \\ape.vpn.schulte.it\etc\abagnale\owl.schulte.it.conf -v -I SAMPLES -i 83cdf6ec-72c1-4c8e-a06d-576e0fb5096c -p \\ape.vpn.schulte.it\var\lib\abagnale\plots"
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppDirectory "C:\Program Files\Abagnale"
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppExit Default Restart
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppEnvironmentExtra :PGPASSFILE=C:\ProgramData\Abagnale\pgpass.conf
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppEnvironmentExtra +CDP_HTTP_STALL_MILLIS=1200000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppEnvironmentExtra +BITVAVO_WS_STALL_MILLIS=1200000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppRestartDelay 300000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStdout C:\ProgramData\Abagnale\Logs\info.log
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStdoutCreationDisposition 2
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStderr C:\ProgramData\Abagnale\Logs\error.log
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStderrCreationDisposition 2
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStopMethodConsole 300000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStopMethodWindow 300000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppStopMethodThreads 300000
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppRotateFiles 1
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppRotateOnline 1
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale AppTimestampLog 1
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale Description "Algorithmic trading system"
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale DisplayName Abagnale
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale ObjectName LocalSystem
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale Start SERVICE_DEMAND_START
+C:\ProgramData\chocolatey\lib\NSSM\tools\nssm.exe set Abagnale Type SERVICE_WIN32_OWN_PROCESS
 ```
 
-##### Example
-
 ```bat
+Microsoft Windows [Version 10.0.19045.7807]
+(c) Microsoft Corporation. Alle Rechte vorbehalten.
+
 C:\Users\schulte>type \\ape.vpn.schulte.it\etc\abagnale\owl.schulte.it.conf
 database target tcp:postgresql://ape.vpn.schulte.it/ABAGNALE user abagnale
 dns-v4 udp://10.66.66.1:53
 #dns-v6 udp://::1:53
 dns-timeout 30s
 exchange coinbase cdp-api-key //ape.vpn.schulte.it/etc/abagnale/cdp_api_key.json
-exchange bitvavo api-key 9b1...
-exchange bitvavo api-secret 313d...
+exchange bitvavo api-key 9b124e5652d28e2ef1c08c80b4789a17bc8712ecb9b206fbf541947e4ca06809
+exchange bitvavo api-secret 313deedf8ac4d62f79a0fbea4284e62ed91647f845d6457150894c881bda051bd48f566b427f14f89fc154ad8a234b9234b6a3daa468763c251d784990c2b747
 
 eur_return="0.0005 EUR"
 btc_return="0.0005 BTC"
